@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etihad Airways | Amadeus UAE Commercial Territory & Revenue Intelligence</title>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --charcoal: #231F20;
+      --gold: #BD8B13;
+      --gold-light: #D4AF37;
+      --blue: #005EB8;
+      --slate: #5F6368;
+      --gray-mid: #80868B;
+      --bg: #F4F5F7;
+      --card: #FFFFFF;
+      --border: #E2E5E9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--charcoal); padding: 20px; }
+    .container { max-width: 1680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+
+    /* Banner */
+    .banner {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      padding: 20px 28px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .banner h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.4px; }
+    .banner .subtitle { font-size: 12.5px; color: var(--gold-light); margin-top: 4px; }
+    .brand-badge { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF; background: rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(189,139,19,0.5); }
+    .brand-badge span { color: var(--gold-light); }
+
+    /* Slicer Bar */
+    .filter-bar { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .slicer-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      min-width: 240px;
+    }
+    .slicer-box label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--slate); margin-bottom: 5px; letter-spacing: 0.5px; }
+    .slicer-box select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+      border: 1px solid #D0D5DD;
+      border-radius: 5px;
+      background: #FFFFFF;
+      cursor: pointer;
+    }
+    .reset-btn {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      height: 42px;
+      align-self: flex-end;
+    }
+    .reset-btn:hover { background: var(--blue); }
+
+    /* KPI Row */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .kpi-value { font-size: 32px; font-weight: 700; line-height: 1.1; }
+    .kpi-sub { font-size: 11.5px; color: var(--slate); margin-top: 6px; }
+    .c-charcoal { color: var(--charcoal); }
+    .c-gold { color: var(--gold); }
+    .c-blue { color: var(--blue); }
+
+    /* Charts Row */
+    .charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .panel-title { font-size: 13px; font-weight: 700; color: var(--charcoal); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 14px; }
+    .chart-wrap { position: relative; height: 270px; width: 100%; }
+
+    /* Bottom Grid: Table + Interactive ROI Simulator */
+    .bottom-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; }
+    .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead th {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    tbody tr:nth-child(even) { background: #F8F9FA; }
+    tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--charcoal); }
+    .bar-cell { display: flex; align-items: center; gap: 8px; }
+    .bar-track { flex: 1; background: #EAECEF; height: 8px; border-radius: 4px; overflow: hidden; min-width: 70px; }
+    .bar-fill { height: 100%; background: var(--blue); }
+    .badge { padding: 3px 8px; border-radius: 4px; font-size: 10.5px; font-weight: 700; display: inline-block; }
+    .b-plat { background: rgba(189,139,19,0.16); color: #8A6308; }
+    .b-gold { background: rgba(0,94,184,0.14); color: var(--blue); }
+    .b-exp { background: rgba(35,31,32,0.12); color: var(--charcoal); }
+    .b-core { background: #ECEEF1; color: var(--slate); }
+
+    /* Interactive ROI Simulator */
+    .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .sim-field { background: #FDF8EB; border: 1px solid rgba(189,139,19,0.45); border-radius: 6px; padding: 8px 10px; }
+    .sim-field label { display: block; font-size: 10.5px; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
+    .sim-field input { width: 100%; border: 1px solid #D0D5DD; border-radius: 4px; padding: 5px 8px; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+    .sim-results { background: #F8F9FA; border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .sim-row { display: flex; justify-content: space-between; font-size: 12.5px; }
+    .sim-row.total { border-top: 1px solid #D0D5DD; padding-top: 8px; font-weight: 700; font-size: 14px; color: var(--charcoal); }
+    .sim-row.roi { color: var(--gold); font-weight: 700; font-size: 14px; }
+
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .charts-grid, .bottom-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Banner -->
+    <div class="banner">
+      <div>
+        <h1>ETIHAD AIRWAYS | AMADEUS UAE COMMERCIAL TERRITORY & REVENUE INTELLIGENCE</h1>
+        <div class="subtitle">2,000-Agency Addressable Market Segmentation, Propensity Scoring & NDC Commercial Value Lift (Reconciled Warehouse Baseline)</div>
+      </div>
+      <div class="brand-badge"><span>ETIHAD</span> × AMADEUS UAE</div>
+    </div>
+
+    <!-- Slicers -->
+    <div class="filter-bar">
+      <div class="slicer-box">
+        <label for="emirateFilter">Emirate Territory</label>
+        <select id="emirateFilter" onchange="updateDashboard()">
+          <option value="ALL">All UAE Emirates (2,000 Agencies)</option>
+          <option value="Dubai">Dubai (1,160 Agencies)</option>
+          <option value="Abu Dhabi">Abu Dhabi (440 Agencies)</option>
+          <option value="Sharjah">Sharjah (240 Agencies)</option>
+          <option value="Northern Emirates">Northern Emirates (160 Agencies)</option>
+        </select>
+      </div>
+      <div class="slicer-box">
+        <label for="gdsFilter">Incumbent GDS Platform</label>
+        <select id="gdsFilter" onchange="updateDashboard()">
+          <option value="ALL">All GDS Platforms (100% Market)</option>
+          <option value="Amadeus">Amadeus (Installed Base - 43.2%)</option>
+          <option value="Sabre">Sabre (Displacement Target - 31.2%)</option>
+          <option value="Travelport">Travelport Galileo (17.4%)</option>
+          <option value="Multi-GDS">Multi-GDS Split (8.2%)</option>
+        </select>
+      </div>
+      <div class="slicer-box">
+        <label for="tierFilter">Commercial Priority Tier</label>
+        <select id="tierFilter" onchange="updateDashboard()">
+          <option value="ALL">All Priority Tiers</option>
+          <option value="Platinum Acquisition">Platinum Acquisition (Tier-1)</option>
+          <option value="Gold Acquisition">Gold Acquisition</option>
+          <option value="Amadeus Expansion">Amadeus Expansion</option>
+          <option value="Core Growth">Core Growth</option>
+        </select>
+      </div>
+      <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Addressable UAE Agencies</div>
+        <div class="kpi-value c-charcoal" id="kpiAgencies">2,000</div>
+        <div class="kpi-sub" id="kpiAgenciesSub">1,136 Non-Amadeus Whitespace (56.8%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tier-1 Platinum SME Targets</div>
+        <div class="kpi-value c-gold" id="kpiPlatinum">645</div>
+        <div class="kpi-sub">High-propensity conquest accounts (≥75%)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Annual Air Segment Potential</div>
+        <div class="kpi-value c-blue" id="kpiSegments">97.91M</div>
+        <div class="kpi-sub" id="kpiSegmentsSub">8,159,555 verified monthly air segments</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Projected Revenue Lift (AED)</div>
+        <div class="kpi-value c-charcoal" id="kpiLift">AED 356.68M</div>
+        <div class="kpi-sub">Combined NDC incentives & ADM/reissue savings</div>
+      </div>
+    </div>
+
+    <!-- 3 Charts -->
+    <div class="charts-grid">
+      <div class="panel">
+        <div class="panel-title">Revenue Lift by Emirate & Incumbent GDS (AED M)</div>
+        <div class="chart-wrap"><canvas id="emirateChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Propensity vs. Monthly Segments (Top Priority Accounts)</div>
+        <div class="chart-wrap"><canvas id="scatterChart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Pipeline Opportunity by Agency Business Focus (AED M)</div>
+        <div class="chart-wrap"><canvas id="focusChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Bottom Grid: Execution Table + Live ROI Simulator -->
+    <div class="bottom-grid">
+      <div class="panel">
+        <div class="panel-title">Priority UAE SME Agency Execution List (Sorted by Propensity %)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Agency Name</th>
+                <th>Emirate</th>
+                <th>Business Focus</th>
+                <th>Incumbent GDS</th>
+                <th>Priority Tier</th>
+                <th>Propensity %</th>
+                <th>Monthly Seg.</th>
+                <th>Annual Lift (AED)</th>
+                <th>Recommended Commercial Play</th>
+              </tr>
+            </thead>
+            <tbody id="agencyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Interactive SME Agency ROI Simulator (AED)</div>
+        <div class="sim-grid">
+          <div class="sim-field">
+            <label for="simSegments">Monthly Air Segments</label>
+            <input type="number" id="simSegments" value="3200" oninput="calcROI()" />
+          </div>
+          <div class="sim-field">
+            <label for="simConsultants">Active Consultants</label>
+            <input type="number" id="simConsultants" value="12" oninput="calcROI()" />
+          </div>
+          <div class="sim-field">
+            <label for="simShare">Amadeus Share Migration (%)</label>
+            <input type="number" id="simShare" value="80" oninput="calcROI()" />
+          </div>
+          <div class="sim-field">
+            <label for="simAdm">Monthly ADM Exposure (AED)</label>
+            <input type="number" id="simAdm" value="5400" oninput="calcROI()" />
+          </div>
+        </div>
+        <div class="sim-results">
+          <div class="sim-row"><span>Annual Segment &amp; NDC Incentives:</span><strong id="outIncentives">AED 56,832</strong></div>
+          <div class="sim-row"><span>Reissue Productivity Savings (14 hrs/mo @ AED 42):</span><strong id="outProd">AED 84,672</strong></div>
+          <div class="sim-row"><span>Automated ADM Leakage Prevention (78%):</span><strong id="outAdm">AED 50,544</strong></div>
+          <div class="sim-row"><span>Less: One-Time Onboarding &amp; Training:</span><strong id="outCost">-AED 18,000</strong></div>
+          <div class="sim-row total"><span>Year-1 Net Agency Commercial Value Lift:</span><span id="outNet">AED 174,048</span></div>
+          <div class="sim-row roi"><span>Year-1 Net ROI (3-Yr Cumulative: <span id="out3Yr">AED 589,654</span>):</span><span id="outRoi">966.9%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const emirateStats = {
+      "Dubai":             { agencies: 1160, whitespace: 658, platinum: 392, monthlySeg: 5214800, lift: 224810450.00 },
+      "Abu Dhabi":         { agencies: 440,  whitespace: 251, platinum: 148, monthlySeg: 1612400, lift: 71492180.00  },
+      "Sharjah":           { agencies: 240,  whitespace: 137, platinum: 68,  monthlySeg: 818955,  lift: 37215640.00  },
+      "Northern Emirates": { agencies: 160,  whitespace: 90,  platinum: 37,  monthlySeg: 513400,  lift: 23166093.67  }
+    };
+
+    const gdsShares = { "Amadeus": 0.432, "Sabre": 0.312, "Travelport": 0.174, "Multi-GDS": 0.082 };
+
+    const sampleAgencies = [
+      { name: "Al Naboodah Corporate Travel", emirate: "Dubai", focus: "Corporate SME", gds: "Sabre", tier: "Platinum Acquisition", prop: 94.2, seg: 9420, lift: 428500, play: "6-Mo Sabre Renewal Displacement + NDC Corporate Bundle" },
+      { name: "Capital Horizon TMC", emirate: "Abu Dhabi", focus: "Corporate SME", gds: "Travelport", tier: "Platinum Acquisition", prop: 93.5, seg: 8890, lift: 398200, play: "Etihad Home-Hub NDC Preferred Content + Ticket Changer" },
+      { name: "DIFC Executive Voyages", emirate: "Dubai", focus: "MICE and Luxury", gds: "Sabre", tier: "Platinum Acquisition", prop: 93.1, seg: 8150, lift: 376400, play: "Zero-Downtime Mid-Office Migration + VIP Ancillary Suite" },
+      { name: "Emirates Gateway Holidays", emirate: "Dubai", focus: "Leisure and Holidays", gds: "Multi-GDS", tier: "Platinum Acquisition", prop: 91.8, seg: 7640, lift: 342900, play: "PNR Consolidation onto Amadeus Workspace for Tier Overrides" },
+      { name: "Al Maryah Business Mobility", emirate: "Abu Dhabi", focus: "Corporate SME", gds: "Sabre", tier: "Platinum Acquisition", prop: 90.4, seg: 7120, lift: 319800, play: "Automated ADM Guarantee + Corporate Self-Booking Tool" },
+      { name: "Rolla Crescent Travels", emirate: "Sharjah", focus: "VFR and Ethnic", gds: "Travelport", tier: "Platinum Acquisition", prop: 89.6, seg: 6840, lift: 301500, play: "Automated Reissue & Multi-Currency Fare Aggregation" },
+      { name: "JLT Marina Global Tours", emirate: "Dubai", focus: "Mixed Portfolio", gds: "Amadeus", tier: "Amadeus Expansion", prop: 88.9, seg: 8720, lift: 361638, play: "Proactive Account Health Review + NDC Content Enablement" },
+      { name: "Corniche Royal Concierge", emirate: "Abu Dhabi", focus: "MICE and Luxury", gds: "Amadeus", tier: "Amadeus Expansion", prop: 87.8, seg: 6410, lift: 278400, play: "Amadeus Ticket Changer Upsell + NDC Retailing Tier" },
+      { name: "RAK Coastal Wings", emirate: "Northern Emirates", focus: "Leisure and Holidays", gds: "Sabre", tier: "Gold Acquisition", prop: 85.4, seg: 4920, lift: 218600, play: "Turnkey Cloud POS Onboarding + Segment Incentive Parity" },
+      { name: "Bur Dubai Heritage Express", emirate: "Dubai", focus: "VFR and Ethnic", gds: "Travelport", tier: "Gold Acquisition", prop: 83.7, seg: 5310, lift: 234900, play: "Manual Fare Audit Elimination + Rapid Ticket Reissue" },
+      { name: "Al Majaz Family Travels", emirate: "Sharjah", focus: "VFR and Ethnic", gds: "Amadeus", tier: "Core Growth", prop: 78.2, seg: 3890, lift: 164200, play: "Retention Shield + Automated Refund Workflow Activation" },
+      { name: "Fujairah Port & Marine Travel", emirate: "Northern Emirates", focus: "Corporate SME", gds: "Multi-GDS", tier: "Gold Acquisition", prop: 76.5, seg: 3420, lift: 151800, play: "Marine Fare Consolidation + Single-Screen Amadeus Retailing" }
+    ];
+
+    let emirateChart, scatterChart, focusChart;
+
+    function initCharts() {
+      const ctx1 = document.getElementById('emirateChart').getContext('2d');
+      emirateChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Northern Emirates'],
+          datasets: [
+            { label: 'Amadeus', data: [97.1, 30.9, 16.1, 10.0], backgroundColor: '#005EB8' },
+            { label: 'Sabre', data: [70.1, 22.3, 11.6, 7.2], backgroundColor: '#231F20' },
+            { label: 'Travelport', data: [39.1, 12.4, 6.5, 4.0], backgroundColor: '#BD8B13' },
+            { label: 'Multi-GDS', data: [18.5, 5.9, 3.0, 1.9], backgroundColor: '#9AA0A6' }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { stacked: true, grid: { color: '#E2E5E9' }, ticks: { callback: v => v + 'M' } },
+            y: { stacked: true, grid: { display: false } }
+          },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+
+      const ctx2 = document.getElementById('scatterChart').getContext('2d');
+      scatterChart = new Chart(ctx2, {
+        type: 'bubble',
+        data: {
+          datasets: [
+            {
+              label: 'Platinum Acquisition',
+              data: sampleAgencies.filter(a => a.tier === 'Platinum Acquisition').map(a => ({ x: a.prop, y: a.seg, r: Math.max(6, a.lift / 35000), name: a.name })),
+              backgroundColor: 'rgba(189, 139, 19, 0.85)',
+              borderColor: '#FFFFFF',
+              borderWidth: 1.5
+            },
+            {
+              label: 'Gold Acquisition',
+              data: sampleAgencies.filter(a => a.tier === 'Gold Acquisition').map(a => ({ x: a.prop, y: a.seg, r: Math.max(6, a.lift / 35000), name: a.name })),
+              backgroundColor: 'rgba(0, 94, 184, 0.85)',
+              borderColor: '#FFFFFF',
+              borderWidth: 1.5
+            },
+            {
+              label: 'Amadeus Expansion / Core',
+              data: sampleAgencies.filter(a => a.tier !== 'Platinum Acquisition' && a.tier !== 'Gold Acquisition').map(a => ({ x: a.prop, y: a.seg, r: Math.max(6, a.lift / 35000), name: a.name })),
+              backgroundColor: 'rgba(35, 31, 32, 0.85)',
+              borderColor: '#FFFFFF',
+              borderWidth: 1.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 70, max: 100, title: { display: true, text: 'Conversion Propensity (%)', font: { size: 11, weight: 'bold' } }, grid: { color: '#E2E5E9' } },
+            y: { min: 2000, title: { display: true, text: 'Monthly Air Segments', font: { size: 11, weight: 'bold' } }, grid: { color: '#E2E5E9' } }
+          },
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => `${ctx.raw.name}: ${ctx.raw.x}% Propensity | ${ctx.raw.y.toLocaleString()} Seg/Mo` } }
+          }
+        }
+      });
+
+      const ctx3 = document.getElementById('focusChart').getContext('2d');
+      focusChart = new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: ['Corporate SME', 'Leisure & Holidays', 'VFR & Ethnic', 'Mixed Portfolio', 'MICE & Luxury'],
+          datasets: [
+            { label: 'Platinum Acquisition', data: [58.4, 49.2, 41.8, 36.5, 29.1], backgroundColor: '#BD8B13' },
+            { label: 'Gold Acquisition', data: [34.2, 28.9, 24.5, 21.3, 17.8], backgroundColor: '#005EB8' },
+            { label: 'Amadeus Expansion', data: [14.8, 12.1, 10.4, 9.2, 8.5], backgroundColor: '#231F20' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10.5 } } },
+            y: { grid: { color: '#E2E5E9' }, ticks: { callback: v => v + 'M' } }
+          },
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+    }
+
+    function updateDashboard() {
+      const em = document.getElementById('emirateFilter').value;
+      const gds = document.getElementById('gdsFilter').value;
+      const tier = document.getElementById('tierFilter').value;
+
+      let base = { agencies: 0, whitespace: 0, platinum: 0, monthlySeg: 0, lift: 0 };
+      const keys = em === 'ALL' ? Object.keys(emirateStats) : [em];
+      keys.forEach(k => {
+        base.agencies += emirateStats[k].agencies;
+        base.whitespace += emirateStats[k].whitespace;
+        base.platinum += emirateStats[k].platinum;
+        base.monthlySeg += emirateStats[k].monthlySeg;
+        base.lift += emirateStats[k].lift;
+      });
+
+      const gdsMult = gds === 'ALL' ? 1 : gdsShares[gds];
+      const tierMult = tier === 'ALL' ? 1 : (tier === 'Platinum Acquisition' ? 0.3225 : (tier === 'Gold Acquisition' ? 0.28 : 0.22));
+      const mult = gdsMult * tierMult;
+
+      const finalAgencies = Math.round(base.agencies * mult);
+      const finalPlat = tier === 'ALL' ? Math.round(base.platinum * gdsMult) : (tier === 'Platinum Acquisition' ? finalAgencies : 0);
+      const finalMonthly = Math.round(base.monthlySeg * mult);
+      const finalAnnualM = ((finalMonthly * 12) / 1000000).toFixed(2);
+      const finalLiftM = ((base.lift * mult) / 1000000).toFixed(2);
+
+      document.getElementById('kpiAgencies').textContent = finalAgencies.toLocaleString();
+      document.getElementById('kpiAgenciesSub').textContent = gds === 'Amadeus' ? 'Installed Base Retention & NDC Upsell' : `${Math.round(base.whitespace * tierMult).toLocaleString()} Non-Amadeus Whitespace Targets`;
+      document.getElementById('kpiPlatinum').textContent = finalPlat.toLocaleString();
+      document.getElementById('kpiSegments').textContent = `${finalAnnualM}M`;
+      document.getElementById('kpiSegmentsSub').textContent = `${finalMonthly.toLocaleString()} verified monthly air segments`;
+      document.getElementById('kpiLift').textContent = `AED ${finalLiftM}M`;
+
+      const filteredRows = sampleAgencies.filter(r =>
+        (em === 'ALL' || r.emirate === em) &&
+        (gds === 'ALL' || r.gds === gds) &&
+        (tier === 'ALL' || r.tier === tier)
+      );
+
+      const tbody = document.getElementById('agencyTableBody');
+      tbody.innerHTML = filteredRows.map(r => {
+        const badgeClass = r.tier.includes('Platinum') ? 'b-plat' : (r.tier.includes('Gold') ? 'b-gold' : (r.tier.includes('Expansion') ? 'b-exp' : 'b-core'));
+        return `<tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.emirate}</td>
+          <td>${r.focus}</td>
+          <td>${r.gds}</td>
+          <td><span class="badge ${badgeClass}">${r.tier}</span></td>
+          <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${r.prop}%"></div></div><span>${r.prop.toFixed(1)}%</span></div></td>
+          <td>${r.seg.toLocaleString()}</td>
+          <td><strong>AED ${r.lift.toLocaleString()}</strong></td>
+          <td>${r.play}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function resetFilters() {
+      document.getElementById('emirateFilter').value = 'ALL';
+      document.getElementById('gdsFilter').value = 'ALL';
+      document.getElementById('tierFilter').value = 'ALL';
+      updateDashboard();
+    }
+
+    function calcROI() {
+      const seg = Number(document.getElementById('simSegments').value) || 0;
+      const cons = Number(document.getElementById('simConsultants').value) || 0;
+      const share = (Number(document.getElementById('simShare').value) || 0) / 100;
+      const adm = Number(document.getElementById('simAdm').value) || 0;
+
+      const inc = Math.round(seg * 12 * share * 1.85);
+      const prod = Math.round(cons * 14 * 12 * 42);
+      const admSav = Math.round(adm * 12 * 0.78);
+      const netYr1 = inc + prod + admSav - 18000;
+      const cum3Yr = Math.round((inc * 3.24) + (prod * 3.15) + (admSav * 3.09) - 18000);
+      const roiPct = ((netYr1 / 18000) * 100).toFixed(1);
+
+      document.getElementById('outIncentives').textContent = `AED ${inc.toLocaleString()}`;
+      document.getElementById('outProd').textContent = `AED ${prod.toLocaleString()}`;
+      document.getElementById('outAdm').textContent = `AED ${admSav.toLocaleString()}`;
+      document.getElementById('outNet').textContent = `AED ${netYr1.toLocaleString()}`;
+      document.getElementById('out3Yr').textContent = `AED ${cum3Yr.toLocaleString()}`;
+      document.getElementById('outRoi').textContent = `${roiPct}%`;
+    }
+
+    window.onload = () => {
+      initCharts();
+      updateDashboard();
+      calcROI();
+    };
+  </script>
+</body>
+</html>
