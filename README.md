@@ -18,7 +18,7 @@ Built to mirror commercial territory management across the **Etihad Airways × A
 
 ---
 
-## C-Suite Power BI Command Center
+## Power BI Command Center
 
 ![Etihad Airways Amadeus UAE Territory Command Dashboard](powerbi/UAE_Territory_Command_Dashboard.png)
 
