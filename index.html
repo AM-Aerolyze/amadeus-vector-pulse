@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Etihad Airways | Amadeus UAE Commercial Territory & Revenue Intelligence</title>
-  <script src="https://jsdelivr.net"></script>
   <style>
     :root {
       --charcoal: #231F20;
@@ -12,7 +11,6 @@
       --gold-light: #D4AF37;
       --blue: #005EB8;
       --slate: #5F6368;
-      --gray-mid: #80868B;
       --bg: #F4F5F7;
       --card: #FFFFFF;
       --border: #E2E5E9;
@@ -21,7 +19,6 @@
     body { background: var(--bg); color: var(--charcoal); padding: 20px; }
     .container { max-width: 1680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 
-    /* Banner */
     .banner {
       background: var(--charcoal);
       color: #FFFFFF;
@@ -39,49 +36,15 @@
     .brand-badge { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #FFFFFF; background: rgba(255,255,255,0.08); padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(189,139,19,0.5); }
     .brand-badge span { color: var(--gold-light); }
 
-    /* Slicer Bar */
     .filter-bar { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
-    .slicer-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      min-width: 240px;
-    }
+    .slicer-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; min-width: 240px; }
     .slicer-box label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--slate); margin-bottom: 5px; letter-spacing: 0.5px; }
-    .slicer-box select {
-      width: 100%;
-      padding: 6px 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--charcoal);
-      border: 1px solid #D0D5DD;
-      border-radius: 5px;
-      background: #FFFFFF;
-      cursor: pointer;
-    }
-    .reset-btn {
-      background: var(--charcoal);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 6px;
-      padding: 10px 16px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      height: 42px;
-      align-self: flex-end;
-    }
+    .slicer-box select { width: 100%; padding: 6px 8px; font-size: 12.5px; font-weight: 600; color: var(--charcoal); border: 1px solid #D0D5DD; border-radius: 5px; background: #FFFFFF; cursor: pointer; }
+    .reset-btn { background: var(--charcoal); color: #FFFFFF; border: none; border-radius: 6px; padding: 10px 16px; font-size: 12px; font-weight: 600; cursor: pointer; height: 42px; align-self: flex-end; }
     .reset-btn:hover { background: var(--blue); }
 
-    /* KPI Row */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .kpi-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px 22px;
-    }
+    .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; }
     .kpi-label { font-size: 11px; font-weight: 700; color: var(--slate); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
     .kpi-value { font-size: 32px; font-weight: 700; line-height: 1.1; }
     .kpi-sub { font-size: 11.5px; color: var(--slate); margin-top: 6px; }
@@ -89,33 +52,15 @@
     .c-gold { color: var(--gold); }
     .c-blue { color: var(--blue); }
 
-    /* Charts Row */
     .charts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-    }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; }
     .panel-title { font-size: 13px; font-weight: 700; color: var(--charcoal); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 14px; }
-    .chart-wrap { position: relative; height: 270px; width: 100%; }
+    .chart-box { height: 265px; width: 100%; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* Bottom Grid: Table + Interactive ROI Simulator */
     .bottom-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; }
     .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    thead th {
-      background: var(--charcoal);
-      color: #FFFFFF;
-      text-align: left;
-      padding: 10px 12px;
-      font-weight: 700;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
+    thead th { background: var(--charcoal); color: #FFFFFF; text-align: left; padding: 10px 12px; font-weight: 700; position: sticky; top: 0; z-index: 2; }
     tbody tr:nth-child(even) { background: #F8F9FA; }
     tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); color: var(--charcoal); }
     .bar-cell { display: flex; align-items: center; gap: 8px; }
@@ -127,7 +72,6 @@
     .b-exp { background: rgba(35,31,32,0.12); color: var(--charcoal); }
     .b-core { background: #ECEEF1; color: var(--slate); }
 
-    /* Interactive ROI Simulator */
     .sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .sim-field { background: #FDF8EB; border: 1px solid rgba(189,139,19,0.45); border-radius: 6px; padding: 8px 10px; }
     .sim-field label { display: block; font-size: 10.5px; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
@@ -145,16 +89,14 @@
 </head>
 <body>
   <div class="container">
-    <!-- Banner -->
     <div class="banner">
       <div>
-        <h1>ETIHAD AIRWAYS | AMADEUS UAE COMMERCIAL TERRITORY & REVENUE INTELLIGENCE</h1>
-        <div class="subtitle">2,000-Agency Addressable Market Segmentation, Propensity Scoring & NDC Commercial Value Lift (Reconciled Warehouse Baseline)</div>
+        <h1>ETIHAD AIRWAYS | AMADEUS UAE COMMERCIAL TERRITORY &amp; REVENUE INTELLIGENCE</h1>
+        <div class="subtitle">2,000-Agency Addressable Market Segmentation, Propensity Scoring &amp; NDC Commercial Value Lift (Reconciled Warehouse Baseline)</div>
       </div>
-      <div class="brand-badge"><span>ETIHAD</span> × AMADEUS UAE</div>
+      <div class="brand-badge"><span>ETIHAD</span> &times; AMADEUS UAE</div>
     </div>
 
-    <!-- Slicers -->
     <div class="filter-bar">
       <div class="slicer-box">
         <label for="emirateFilter">Emirate Territory</label>
@@ -189,7 +131,6 @@
       <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
     </div>
 
-    <!-- 4 KPI Cards -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">Addressable UAE Agencies</div>
@@ -199,7 +140,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Tier-1 Platinum SME Targets</div>
         <div class="kpi-value c-gold" id="kpiPlatinum">645</div>
-        <div class="kpi-sub">High-propensity conquest accounts (≥75%)</div>
+        <div class="kpi-sub">High-propensity conquest accounts (&ge;75%)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Annual Air Segment Potential</div>
@@ -209,27 +150,25 @@
       <div class="kpi-card">
         <div class="kpi-label">Projected Revenue Lift (AED)</div>
         <div class="kpi-value c-charcoal" id="kpiLift">AED 356.68M</div>
-        <div class="kpi-sub">Combined NDC incentives & ADM/reissue savings</div>
+        <div class="kpi-sub">Combined NDC incentives &amp; ADM/reissue savings</div>
       </div>
     </div>
 
-    <!-- 3 Charts -->
     <div class="charts-grid">
       <div class="panel">
-        <div class="panel-title">Revenue Lift by Emirate & Incumbent GDS (AED M)</div>
-        <div class="chart-wrap"><canvas id="emirateChart"></canvas></div>
+        <div class="panel-title">Revenue Lift by Emirate &amp; Incumbent GDS (AED M)</div>
+        <div class="chart-box" id="chart1"></div>
       </div>
       <div class="panel">
         <div class="panel-title">Propensity vs. Monthly Segments (Top Priority Accounts)</div>
-        <div class="chart-wrap"><canvas id="scatterChart"></canvas></div>
+        <div class="chart-box" id="chart2"></div>
       </div>
       <div class="panel">
         <div class="panel-title">Pipeline Opportunity by Agency Business Focus (AED M)</div>
-        <div class="chart-wrap"><canvas id="focusChart"></canvas></div>
+        <div class="chart-box" id="chart3"></div>
       </div>
     </div>
 
-    <!-- Bottom Grid: Execution Table + Live ROI Simulator -->
     <div class="bottom-grid">
       <div class="panel">
         <div class="panel-title">Priority UAE SME Agency Execution List (Sorted by Propensity %)</div>
@@ -310,105 +249,94 @@
       { name: "Fujairah Port & Marine Travel", emirate: "Northern Emirates", focus: "Corporate SME", gds: "Multi-GDS", tier: "Gold Acquisition", prop: 76.5, seg: 3420, lift: 151800, play: "Marine Fare Consolidation + Single-Screen Amadeus Retailing" }
     ];
 
-    let emirateChart, scatterChart, focusChart;
+    function renderCharts() {
+      const bars1 = [
+        { label: "Dubai", total: "AED 224.8M", w: 100 },
+        { label: "Abu Dhabi", total: "AED 71.5M", w: 32 },
+        { label: "Sharjah", total: "AED 37.2M", w: 17 },
+        { label: "Northern Emirates", total: "AED 23.2M", w: 11 }
+      ];
+      document.getElementById("chart1").innerHTML =
+        `<div style="display:flex;flex-direction:column;gap:14px;padding-top:4px;">` +
+        bars1.map(b => `
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+              <span>${b.label}</span><span>${b.total}</span>
+            </div>
+            <div style="width:${b.w}%;min-width:64px;height:22px;display:flex;border-radius:4px;overflow:hidden;">
+              <div style="width:43.2%;background:#005EB8;" title="Amadeus 43.2%"></div>
+              <div style="width:31.2%;background:#231F20;" title="Sabre 31.2%"></div>
+              <div style="width:17.4%;background:#BD8B13;" title="Travelport 17.4%"></div>
+              <div style="width:8.2%;background:#9AA0A6;" title="Multi-GDS 8.2%"></div>
+            </div>
+          </div>`).join("") +
+        `</div><div style="display:flex;gap:14px;font-size:11px;flex-wrap:wrap;padding-top:8px;">
+          <span><b style="color:#005EB8;">&#9632;</b> Amadeus</span>
+          <span><b style="color:#231F20;">&#9632;</b> Sabre</span>
+          <span><b style="color:#BD8B13;">&#9632;</b> Travelport</span>
+          <span><b style="color:#9AA0A6;">&#9632;</b> Multi-GDS</span>
+        </div>`;
 
-    function initCharts() {
-      const ctx1 = document.getElementById('emirateChart').getContext('2d');
-      emirateChart = new Chart(ctx1, {
-        type: 'bar',
-        data: {
-          labels: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Northern Emirates'],
-          datasets: [
-            { label: 'Amadeus', data: [97.1, 30.9, 16.1, 10.0], backgroundColor: '#005EB8' },
-            { label: 'Sabre', data: [70.1, 22.3, 11.6, 7.2], backgroundColor: '#231F20' },
-            { label: 'Travelport', data: [39.1, 12.4, 6.5, 4.0], backgroundColor: '#BD8B13' },
-            { label: 'Multi-GDS', data: [18.5, 5.9, 3.0, 1.9], backgroundColor: '#9AA0A6' }
-          ]
-        },
-        options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { stacked: true, grid: { color: '#E2E5E9' }, ticks: { callback: v => v + 'M' } },
-            y: { stacked: true, grid: { display: false } }
-          },
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
-        }
-      });
+      const circles = sampleAgencies.map(a => {
+        const cx = 42 + ((a.prop - 74) / 22) * 315;
+        const cy = 185 - ((a.seg - 3000) / 7000) * 155;
+        const r = Math.max(6, a.lift / 38000);
+        const fill = a.tier.includes("Platinum") ? "#BD8B13" : (a.tier.includes("Gold") ? "#005EB8" : "#231F20");
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5"><title>${a.name}: ${a.prop}% | ${a.seg.toLocaleString()} Seg/Mo</title></circle>`;
+      }).join("");
 
-      const ctx2 = document.getElementById('scatterChart').getContext('2d');
-      scatterChart = new Chart(ctx2, {
-        type: 'bubble',
-        data: {
-          datasets: [
-            {
-              label: 'Platinum Acquisition',
-              data: sampleAgencies.filter(a => a.tier === 'Platinum Acquisition').map(a => ({ x: a.prop, y: a.seg, r: Math.max(6, a.lift / 35000), name: a.name })),
-              backgroundColor: 'rgba(189, 139, 19, 0.85)',
-              borderColor: '#FFFFFF',
-              borderWidth: 1.5
-            },
-            {
-              label: 'Gold Acquisition',
-              data: sampleAgencies.filter(a => a.tier === 'Gold Acquisition').map(a => ({ x: a.prop, y: a.seg, r: Math.max(6, a.lift / 35000), name: a.name })),
-              backgroundColor: 'rgba(0, 94, 184, 0.85)',
-              borderColor: '#FFFFFF',
-              borderWidth: 1.5
-            },
-            {
-              label: 'Amadeus Expansion / Core',
-              data: sampleAgencies.filter(a => a.tier !== 'Platinum Acquisition' && a.tier !== 'Gold Acquisition').map(a => ({ x: a.prop, y: a.seg, r: Math.max(6, a.lift / 35000), name: a.name })),
-              backgroundColor: 'rgba(35, 31, 32, 0.85)',
-              borderColor: '#FFFFFF',
-              borderWidth: 1.5
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { min: 70, max: 100, title: { display: true, text: 'Conversion Propensity (%)', font: { size: 11, weight: 'bold' } }, grid: { color: '#E2E5E9' } },
-            y: { min: 2000, title: { display: true, text: 'Monthly Air Segments', font: { size: 11, weight: 'bold' } }, grid: { color: '#E2E5E9' } }
-          },
-          plugins: {
-            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
-            tooltip: { callbacks: { label: ctx => `${ctx.raw.name}: ${ctx.raw.x}% Propensity | ${ctx.raw.y.toLocaleString()} Seg/Mo` } }
-          }
-        }
-      });
+      document.getElementById("chart2").innerHTML =
+        `<svg viewBox="0 0 380 220" style="width:100%;height:225px;">
+          <line x1="36" y1="190" x2="365" y2="190" stroke="#D0D5DD"/>
+          <line x1="36" y1="18" x2="36" y2="190" stroke="#D0D5DD"/>
+          <line x1="36" y1="104" x2="365" y2="104" stroke="#E2E5E9" stroke-dasharray="3"/>
+          <line x1="200" y1="18" x2="200" y2="190" stroke="#E2E5E9" stroke-dasharray="3"/>
+          ${circles}
+          <text x="200" y="212" font-size="10" text-anchor="middle" fill="#5F6368" font-weight="bold">Conversion Propensity (75% - 95%)</text>
+          <text x="12" y="105" font-size="10" text-anchor="middle" fill="#5F6368" font-weight="bold" transform="rotate(-90 12,105)">Monthly Segments</text>
+        </svg>
+        <div style="display:flex;gap:14px;font-size:11px;flex-wrap:wrap;">
+          <span><b style="color:#BD8B13;">&#9679;</b> Platinum</span>
+          <span><b style="color:#005EB8;">&#9679;</b> Gold</span>
+          <span><b style="color:#231F20;">&#9679;</b> Expansion / Core</span>
+        </div>`;
 
-      const ctx3 = document.getElementById('focusChart').getContext('2d');
-      focusChart = new Chart(ctx3, {
-        type: 'bar',
-        data: {
-          labels: ['Corporate SME', 'Leisure & Holidays', 'VFR & Ethnic', 'Mixed Portfolio', 'MICE & Luxury'],
-          datasets: [
-            { label: 'Platinum Acquisition', data: [58.4, 49.2, 41.8, 36.5, 29.1], backgroundColor: '#BD8B13' },
-            { label: 'Gold Acquisition', data: [34.2, 28.9, 24.5, 21.3, 17.8], backgroundColor: '#005EB8' },
-            { label: 'Amadeus Expansion', data: [14.8, 12.1, 10.4, 9.2, 8.5], backgroundColor: '#231F20' }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { grid: { display: false }, ticks: { font: { size: 10.5 } } },
-            y: { grid: { color: '#E2E5E9' }, ticks: { callback: v => v + 'M' } }
-          },
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
-        }
-      });
+      const cols = [
+        { name: "Corp. SME", p: 92, g: 52, e: 34, val: "101.8M" },
+        { name: "Leisure", p: 82, g: 46, e: 26, val: "86.3M" },
+        { name: "VFR/Ethnic", p: 68, g: 40, e: 22, val: "70.5M" },
+        { name: "Mixed", p: 54, g: 32, e: 18, val: "54.7M" },
+        { name: "MICE/Lux", p: 46, g: 26, e: 14, val: "43.4M" }
+      ];
+
+      document.getElementById("chart3").innerHTML =
+        `<div style="display:flex;justify-content:space-around;align-items:flex-end;height:195px;border-bottom:1px solid #D0D5DD;padding:0 6px;">` +
+        cols.map(c => `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+            <span style="font-size:10px;font-weight:700;color:#5F6368;">${c.val}</span>
+            <div style="display:flex;align-items:flex-end;gap:3px;height:160px;">
+              <div style="width:13px;height:${c.p}%;background:#BD8B13;border-radius:3px 3px 0 0;"></div>
+              <div style="width:13px;height:${c.p}%;background:#BD8B13;border-radius:3px 3px 0 0;"></div>
+              <div style="width:13px;height:${c.g}%;background:#005EB8;border-radius:3px 3px 0 0;"></div>
+              <div style="width:13px;height:${c.e}%;background:#231F20;border-radius:3px 3px 0 0;"></div>
+            </div>
+          </div>`).join("") +
+        `</div><div style="display:flex;justify-content:space-around;font-size:10.5px;font-weight:700;color:#4A4A4A;padding-top:4px;">` +
+        cols.map(c => `<span>${c.name}</span>`).join("") +
+        `</div><div style="display:flex;gap:14px;font-size:11px;padding-top:6px;">
+          <span><b style="color:#BD8B13;">&#9632;</b> Platinum</span>
+          <span><b style="color:#005EB8;">&#9632;</b> Gold</span>
+          <span><b style="color:#231F20;">&#9632;</b> Expansion</span>
+        </div>`;
     }
 
     function updateDashboard() {
-      const em = document.getElementById('emirateFilter').value;
-      const gds = document.getElementById('gdsFilter').value;
-      const tier = document.getElementById('tierFilter').value;
+      const em = document.getElementById("emirateFilter").value;
+      const gds = document.getElementById("gdsFilter").value;
+      const tier = document.getElementById("tierFilter").value;
 
       let base = { agencies: 0, whitespace: 0, platinum: 0, monthlySeg: 0, lift: 0 };
-      const keys = em === 'ALL' ? Object.keys(emirateStats) : [em];
+      const keys = em === "ALL" ? Object.keys(emirateStats) : [em];
       keys.forEach(k => {
         base.agencies += emirateStats[k].agencies;
         base.whitespace += emirateStats[k].whitespace;
@@ -417,58 +345,57 @@
         base.lift += emirateStats[k].lift;
       });
 
-      const gdsMult = gds === 'ALL' ? 1 : gdsShares[gds];
-      const tierMult = tier === 'ALL' ? 1 : (tier === 'Platinum Acquisition' ? 0.3225 : (tier === 'Gold Acquisition' ? 0.28 : 0.22));
+      const gdsMult = gds === "ALL" ? 1 : gdsShares[gds];
+      const tierMult = tier === "ALL" ? 1 : (tier === "Platinum Acquisition" ? 0.3225 : (tier === "Gold Acquisition" ? 0.28 : 0.22));
       const mult = gdsMult * tierMult;
 
       const finalAgencies = Math.round(base.agencies * mult);
-      const finalPlat = tier === 'ALL' ? Math.round(base.platinum * gdsMult) : (tier === 'Platinum Acquisition' ? finalAgencies : 0);
+      const finalPlat = tier === "ALL" ? Math.round(base.platinum * gdsMult) : (tier === "Platinum Acquisition" ? finalAgencies : 0);
       const finalMonthly = Math.round(base.monthlySeg * mult);
       const finalAnnualM = ((finalMonthly * 12) / 1000000).toFixed(2);
       const finalLiftM = ((base.lift * mult) / 1000000).toFixed(2);
 
-      document.getElementById('kpiAgencies').textContent = finalAgencies.toLocaleString();
-      document.getElementById('kpiAgenciesSub').textContent = gds === 'Amadeus' ? 'Installed Base Retention & NDC Upsell' : `${Math.round(base.whitespace * tierMult).toLocaleString()} Non-Amadeus Whitespace Targets`;
-      document.getElementById('kpiPlatinum').textContent = finalPlat.toLocaleString();
-      document.getElementById('kpiSegments').textContent = `${finalAnnualM}M`;
-      document.getElementById('kpiSegmentsSub').textContent = `${finalMonthly.toLocaleString()} verified monthly air segments`;
-      document.getElementById('kpiLift').textContent = `AED ${finalLiftM}M`;
+      document.getElementById("kpiAgencies").textContent = finalAgencies.toLocaleString();
+      document.getElementById("kpiAgenciesSub").textContent = gds === "Amadeus" ? "Installed Base Retention & NDC Upsell" : `${Math.round(base.whitespace * tierMult).toLocaleString()} Non-Amadeus Whitespace Targets`;
+      document.getElementById("kpiPlatinum").textContent = finalPlat.toLocaleString();
+      document.getElementById("kpiSegments").textContent = `${finalAnnualM}M`;
+      document.getElementById("kpiSegmentsSub").textContent = `${finalMonthly.toLocaleString()} verified monthly air segments`;
+      document.getElementById("kpiLift").textContent = `AED ${finalLiftM}M`;
 
       const filteredRows = sampleAgencies.filter(r =>
-        (em === 'ALL' || r.emirate === em) &&
-        (gds === 'ALL' || r.gds === gds) &&
-        (tier === 'ALL' || r.tier === tier)
+        (em === "ALL" || r.emirate === em) &&
+        (gds === "ALL" || r.gds === gds) &&
+        (tier === "ALL" || r.tier === tier)
       );
 
-      const tbody = document.getElementById('agencyTableBody');
-      tbody.innerHTML = filteredRows.map(r => {
-        const badgeClass = r.tier.includes('Platinum') ? 'b-plat' : (r.tier.includes('Gold') ? 'b-gold' : (r.tier.includes('Expansion') ? 'b-exp' : 'b-core'));
-        return `<tr>
-          <td><strong>${r.name}</strong></td>
-          <td>${r.emirate}</td>
-          <td>${r.focus}</td>
-          <td>${r.gds}</td>
-          <td><span class="badge ${badgeClass}">${r.tier}</span></td>
-          <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:${r.prop}%"></div></div><span>${r.prop.toFixed(1)}%</span></div></td>
-          <td>${r.seg.toLocaleString()}</td>
-          <td><strong>AED ${r.lift.toLocaleString()}</strong></td>
-          <td>${r.play}</td>
-        </tr>`;
-      }).join('');
+      document.getElementById("agencyTableBody").innerHTML = filteredRows.map(r => {
+        const badgeClass = r.tier.includes("Platinum") ? "b-plat" : (r.tier.includes("Gold") ? "b-gold" : (r.tier.includes("Expansion") ? "b-exp" : "b-core"));
+        return "\x3Ctr>" +
+          "\x3Ctd>\x3Cstrong>" + r.name + "\x3C/strong>\x3C/td>" +
+          "\x3Ctd>" + r.emirate + "\x3C/td>" +
+          "\x3Ctd>" + r.focus + "\x3C/td>" +
+          "\x3Ctd>" + r.gds + "\x3C/td>" +
+          "\x3Ctd>\x3Cspan class=\"badge " + badgeClass + "\">" + r.tier + "\x3C/span>\x3C/td>" +
+          "\x3Ctd>\x3Cdiv class=\"bar-cell\">\x3Cdiv class=\"bar-track\">\x3Cdiv class=\"bar-fill\" style=\"width:" + r.prop + "%\">\x3C/div>\x3C/div>\x3Cspan>" + r.prop.toFixed(1) + "%\x3C/span>\x3C/div>\x3C/td>" +
+          "\x3Ctd>" + r.seg.toLocaleString() + "\x3C/td>" +
+          "\x3Ctd>\x3Cstrong>AED " + r.lift.toLocaleString() + "\x3C/strong>\x3C/td>" +
+          "\x3Ctd>" + r.play + "\x3C/td>" +
+          "\x3C/tr>";
+      }).join("");
     }
 
     function resetFilters() {
-      document.getElementById('emirateFilter').value = 'ALL';
-      document.getElementById('gdsFilter').value = 'ALL';
-      document.getElementById('tierFilter').value = 'ALL';
+      document.getElementById("emirateFilter").value = "ALL";
+      document.getElementById("gdsFilter").value = "ALL";
+      document.getElementById("tierFilter").value = "ALL";
       updateDashboard();
     }
 
     function calcROI() {
-      const seg = Number(document.getElementById('simSegments').value) || 0;
-      const cons = Number(document.getElementById('simConsultants').value) || 0;
-      const share = (Number(document.getElementById('simShare').value) || 0) / 100;
-      const adm = Number(document.getElementById('simAdm').value) || 0;
+      const seg = Number(document.getElementById("simSegments").value) || 0;
+      const cons = Number(document.getElementById("simConsultants").value) || 0;
+      const share = (Number(document.getElementById("simShare").value) || 0) / 100;
+      const adm = Number(document.getElementById("simAdm").value) || 0;
 
       const inc = Math.round(seg * 12 * share * 1.85);
       const prod = Math.round(cons * 14 * 12 * 42);
@@ -477,16 +404,16 @@
       const cum3Yr = Math.round((inc * 3.24) + (prod * 3.15) + (admSav * 3.09) - 18000);
       const roiPct = ((netYr1 / 18000) * 100).toFixed(1);
 
-      document.getElementById('outIncentives').textContent = `AED ${inc.toLocaleString()}`;
-      document.getElementById('outProd').textContent = `AED ${prod.toLocaleString()}`;
-      document.getElementById('outAdm').textContent = `AED ${admSav.toLocaleString()}`;
-      document.getElementById('outNet').textContent = `AED ${netYr1.toLocaleString()}`;
-      document.getElementById('out3Yr').textContent = `AED ${cum3Yr.toLocaleString()}`;
-      document.getElementById('outRoi').textContent = `${roiPct}%`;
+      document.getElementById("outIncentives").textContent = `AED ${inc.toLocaleString()}`;
+      document.getElementById("outProd").textContent = `AED ${prod.toLocaleString()}`;
+      document.getElementById("outAdm").textContent = `AED ${admSav.toLocaleString()}`;
+      document.getElementById("outNet").textContent = `AED ${netYr1.toLocaleString()}`;
+      document.getElementById("out3Yr").textContent = `AED ${cum3Yr.toLocaleString()}`;
+      document.getElementById("outRoi").textContent = `${roiPct}%`;
     }
 
     window.onload = () => {
-      initCharts();
+      renderCharts();
       updateDashboard();
       calcROI();
     };
