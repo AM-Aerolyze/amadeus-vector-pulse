@@ -2,9 +2,7 @@
 
 **An end-to-end Commercial Business Intelligence, Propensity Scoring & Revenue Lift Decision Suite covering 2,000 UAE travel agencies across all seven Emirates.**
 
-[![Live Interactive Dashboard](https://shields.io)](https://github.io)
-[![Power BI](https://shields.io)](powerbi/)
-[![Excel Model](https://shields.io)](excel/Amadeus_Agency_ROI_Simulator-v2.xlsx)
+**[ Launch Live Interactive Web Dashboard](https://am-aerolyze.github.io/amadeus-vector-pulse/)** &nbsp;|&nbsp; **[ Power BI Executive Command Center](powerbi/)** &nbsp;|&nbsp; **[ Excel Agency ROI Simulator](excel/Amadeus_Agency_ROI_Simulator-v2.xlsx)**
 
 ---
 
